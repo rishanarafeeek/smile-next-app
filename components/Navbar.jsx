@@ -5,7 +5,6 @@ import { useCart } from "@/context/CartContext";
 import { ShoppingCart, Search } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 
-// 1. Create a sub-component for the search logic
 function SearchBar() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -24,53 +23,72 @@ function SearchBar() {
   }, [searchQuery, router, searchParams]);
 
   return (
-    <div className="relative">
+    <div className="relative w-full">
       <input
         type="text"
         value={searchQuery}
         onChange={(e) => setSearchQuery(e.target.value)}
         placeholder="Search products..."
-        className="w-full px-4 py-2 pl-10 pr-4 text-sm border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+        className="w-full px-5 py-3 pl-12 pr-4 text-sm rounded-full bg-gray-900 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all shadow-sm"
       />
-      <Search className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+      <Search className="absolute left-4 top-3.5 h-5 w-5 text-gray-500" />
     </div>
   );
 }
 
-// 2. Main Navbar Component
 export default function Navbar() {
   const { cart } = useCart();
   const cartItemsCount = cart.reduce((total, item) => total + (item.quantity || 0), 0);
 
   return (
-    <nav className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <Link href="/" className="text-2xl font-bold text-gray-900 tracking-tight">
-            EKART<span className="text-blue-600">.</span>
+    <nav className="bg-[#5C4033] text-white sticky top-0 z-50 shadow-lg">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="flex items-center justify-between h-20">
+
+          {/* Logo */}
+          <Link href="/" className="text-3xl font-extrabold tracking-wide">
+            SMILE<span className="text-amber-300">I</span>
           </Link>
 
-          <div className="hidden md:block flex-1 max-w-xl mx-8">
-            {/* 3. Wrap the search component in Suspense */}
-            <Suspense fallback={<div className="h-10 w-full bg-gray-100 animate-pulse rounded-lg" />}>
+          {/* Search */}
+          <div className="hidden md:flex flex-1 max-w-2xl mx-10">
+            <Suspense fallback={<div className="h-12 w-full bg-brown-300 animate-pulse rounded-full" />}>
               <SearchBar />
             </Suspense>
           </div>
 
-          <div className="flex items-center space-x-6">
-            <Link href="/" className="text-gray-600 hover:text-blue-600 text-sm font-medium transition">Home</Link>
-            <Link href="/products" className="text-gray-600 hover:text-blue-600 text-sm font-medium transition">Products</Link>
-            <Link href="/about" className="text-gray-600 hover:text-blue-600 text-sm font-medium transition">About</Link>
-            <Link href="/contact" className="text-gray-600 hover:text-blue-600 text-sm font-medium transition">Contact</Link>
-            
-            <Link href="/cart" className="relative p-2 text-gray-700 hover:bg-gray-100 rounded-full transition">
-              <ShoppingCart className="h-5 w-5" />
+          {/* Right Menu */}
+          <div className="flex items-center space-x-8 text-sm font-medium">
+
+            <Link href="/" className="hover:text-amber-300 transition">
+              Home
+            </Link>
+
+            <Link href="/products" className="hover:text-amber-300 transition">
+              Products
+            </Link>
+
+            <Link href="/about" className="hover:text-amber-300 transition">
+              About
+            </Link>
+
+            <Link href="/contact" className="hover:text-amber-300 transition">
+              Contact
+            </Link>
+
+            {/* Cart */}
+            <Link href="/cart" className="relative group">
+              <div className="p-2 bg-[#6F4E37] hover:bg-amber-600 rounded-full transition">
+                <ShoppingCart className="h-5 w-5" />
+              </div>
+
               {cartItemsCount > 0 && (
-                <span className="absolute top-0 right-0 bg-blue-600 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full border-2 border-white">
+                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-[11px] font-bold w-5 h-5 flex items-center justify-center rounded-full border-2 border-[#5C4033]">
                   {cartItemsCount}
                 </span>
               )}
             </Link>
+
           </div>
         </div>
       </div>

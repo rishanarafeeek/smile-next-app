@@ -12,11 +12,11 @@ export async function generateMetadata({ params }) {
     if (!product) return { title: "Product Not Found" };
 
     return {
-      title: `${product.title} | Ekart Store`,
+      title: `${product.title} | smilei Store`,
       description: product.description,
     };
   } catch (error) {
-    return { title: "Ekart Store" };
+    return { title: "smilei Store" };
   }
 }
 

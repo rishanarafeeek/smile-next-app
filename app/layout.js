@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import { CartProvider } from "@/context/CartContext";
 
 export const metadata = {
-  title: "Ekart Next",
+  title: "smilei Next",
   description: "Next.js Ecommerce Starter",
 };
 
